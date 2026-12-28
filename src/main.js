@@ -55,7 +55,29 @@ function createFallbackHero(spec) {
 function loadCharacter(id) {
   activeId = id;
   const spec = ROSTER[id];
-  document.getElementById('charName').textContent = spec.name;
+  const lobbyEl = document.getElementById('lobby');
+const hudEl = document.getElementById('hud');
+const controlsEl = document.getElementById('controls');
+
+document.querySelectorAll('.warrior-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.warrior-btn').forEach((b) => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    loadCharacter(btn.dataset.hero);
+  });
+});
+
+document.getElementById('playBtn').addEventListener('click', () => {
+  lobbyEl.style.display = 'none';
+  hudEl.style.display = 'flex';
+  controlsEl.style.display = 'flex';
+});
+
+document.getElementById('lobbyBtn').addEventListener('click', () => {
+  lobbyEl.style.display = 'flex';
+  hudEl.style.display = 'none';
+  controlsEl.style.display = 'none';
+});
   scene.remove(playerObj);
   mixer = null;
   actions = {};
