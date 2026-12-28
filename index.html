@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lanka Yuddha 3D — Shree Ram Ji & Brothers</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.168.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.168.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-left">
+      <div id="charName">SHREE RAM JI</div>
+      <div class="bar hp"><i id="hpFill" style="width:100%"></i></div>
+      <div class="bar stam"><i id="stamFill" style="width:100%"></i></div>
+      <div id="comboBadge"></div>
+    </div>
+    <div class="hud-right">
+      <select id="charSelect" aria-label="Select Character">
+        <option value="shree_ram_ji">Shree Ram Ji</option>
+        <option value="lakshman_ji">Lakshman Ji</option>
+        <option value="bharat_ji">Bharat Ji</option>
+        <option value="shatrughan_ji">Shatrughan Ji</option>
+        <option value="hanuman_ji">Hanuman Ji</option>
+      </select>
+      <div id="stanceBadge">STAND</div>
+    </div>
+  </div>
+
+  <!-- On-Screen BGMI / Action Controls -->
+  <div id="controls">
+    <div id="joystick"><div id="knob"></div></div>
+    <div class="action-grid">
+      <button data-act="attack" class="btn-attack">ATTACK</button>
+      <button data-act="heavy" class="btn-heavy">HEAVY</button>
+      <button data-act="dash">DASH</button>
+      <button data-act="jump">JUMP</button>
+      <button data-act="crouch">SIT</button>
+      <button data-act="prone">PRONE</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
