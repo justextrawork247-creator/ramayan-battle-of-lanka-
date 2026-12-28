@@ -17,8 +17,28 @@
 <body>
   <canvas id="gameCanvas"></canvas>
 
+  <!-- Lobby Overlay -->
+  <div id="lobby">
+    <div class="lobby-card">
+      <div class="lobby-kicker">RAMAYAN: BATTLE OF LANKA</div>
+      <h1>LANKA YUDDHA 3D</h1>
+      <p class="lobby-sub">Choose your warrior and enter the golden courtyard.</p>
+
+      <div class="lobby-label">SELECT WARRIOR</div>
+      <div class="warrior-grid" id="warriorGrid">
+        <button class="warrior-btn selected" data-hero="shree_ram_ji">Shree Ram Ji</button>
+        <button class="warrior-btn" data-hero="lakshman_ji">Lakshman Ji</button>
+        <button class="warrior-btn" data-hero="bharat_ji">Bharat Ji</button>
+        <button class="warrior-btn" data-hero="shatrughan_ji">Shatrughan Ji</button>
+        <button class="warrior-btn" data-hero="hanuman_ji">Hanuman Ji</button>
+      </div>
+
+      <button id="playBtn">ENTER BATTLE</button>
+    </div>
+  </div>
+
   <!-- HUD -->
-  <div id="hud">
+  <div id="hud" style="display:none;">
     <div class="hud-left">
       <div id="charName">SHREE RAM JI</div>
       <div class="bar hp"><i id="hpFill" style="width:100%"></i></div>
@@ -26,19 +46,13 @@
       <div id="comboBadge"></div>
     </div>
     <div class="hud-right">
-      <select id="charSelect" aria-label="Select Character">
-        <option value="shree_ram_ji">Shree Ram Ji</option>
-        <option value="lakshman_ji">Lakshman Ji</option>
-        <option value="bharat_ji">Bharat Ji</option>
-        <option value="shatrughan_ji">Shatrughan Ji</option>
-        <option value="hanuman_ji">Hanuman Ji</option>
-      </select>
+      <button id="lobbyBtn">LOBBY</button>
       <div id="stanceBadge">STAND</div>
     </div>
   </div>
 
-  <!-- On-Screen BGMI / Action Controls -->
-  <div id="controls">
+  <!-- On-Screen Controls -->
+  <div id="controls" style="display:none;">
     <div id="joystick"><div id="knob"></div></div>
     <div class="action-grid">
       <button data-act="attack" class="btn-attack">ATTACK</button>
